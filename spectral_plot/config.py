@@ -24,16 +24,16 @@ NUMCORES = 32 # Number of cores requested for multiprocessing - this will be lim
 
 #################################### DATA PATH templates - absolute #################
 # "/data" is the data directory set in run_slurm_spectral.sh. You can then 
-# reflect any subdirectory structures here. Do NOT comment out any paths, even if not used!!
+# reflect any subdirectory structures here
 
 GlobTemplate = '/data/sourceSpectra/4*' # only used if the sbid value from "run_slurm_spectrals.sh" is "all"
 
-CatalogueTemplate = '/data/sourceSpectra/catalogues/selavy-image.i*.SB%s.cont.*taylor.0.restored*.components.xml' # subdirectory holding the image catalogues: substitute % (sbid)
-SpecHduTemplate = '/data/sourceSpectra/%s/spec_*.fits' # the component files for the given sbid: substitute % (sbid)
-ContCubeTemplate = '/data/contcubes/%s/spectrum_contcube_SB%s_component_%s.txt' # contcube spectra to calculate optical depth: substitute % (sbid,sbid,compno)
-NoiseTemplate = '/data/sourceSpectra/noise/%s/noise_SB%s_component_%s.fits' # the noise cubes: substitute % (sbid,sbid,compno)
-OutputTemplate1 = '/data/sourceSpectra/%s/spectra_ascii/' # where to create output ascii files: substitute % (sbid)
-OutputTemplate2 = '/data/sourceSpectra/%s/spectra_plots/' # where to create output plot png files: substitute % (sbid)
+CatalogueTemplate = '/data/catalogues/selavy-image.i*.SB%s.cont.*taylor.0.restored*.components.xml' # subdirectory holding the image catalogues: substitute % (sbid)
+SpecHduTemplate = '/data/%s/SourceSpectra/spec_*.fits' # the component files for the given sbid: substitute % (sbid)
+ContCubeTemplate = '/data/%s/contcubes/spectrum_contcube_SB%s_component_%s.txt' # contcube spectra to calculate optical depth: substitute % (sbid,sbid,compno)
+NoiseTemplate = '/data/%s/NoiseSpectra/noise_SB%s_component_%s.fits' # the noise cubes: substitute % (sbid,sbid,compno)
+OutputTemplate1 = '/data/%s/spectra_ascii/' # where to create output ascii files: substitute % (sbid)
+OutputTemplate2 = '/data/%s/spectra_plots/' # where to create output plot png files: substitute % (sbid)
 
 ## Leave these as they are unless you have good reason to change them
 AsciiTemplate1 = OutputTemplate1 + 'SB%s_component_%s_opd.dat' #: substitute % (sbid,compno)
@@ -52,5 +52,4 @@ project = "ja3"
 bucket = "flash"
 certfile = "certs.json" # holds the objectstore id strings for the project and/or user
 storepath = 'pilot2_outputs' # where the tarball will be relative to the bucket - GWHG
-
 

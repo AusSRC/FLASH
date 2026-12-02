@@ -20,13 +20,15 @@ then
     echo "No sbids to process"
     exit
 else
-    echo "Starting spectral processing of new SBIDS at $HPC_PLATFORM"
+    echo "Starting spectral processing of new SBIDS $sbids at $HPC_PLATFORM"
 fi
 
 if [ "$TESTING" != "-t" ]; then
-    scp new_sbids.log $HPC_USER@$HPC_PLATFORM:$CRONDIR/cronjobs
+    echo "Copying new_sbids.log to $HPC_USER@$HPC_PLATFORM:$CRONDIR"
+    scp new_sbids.log $HPC_USER@$HPC_PLATFORM:$CRONDIR
 
     # Trigger spectral processing on HPC
-    ssh $HPC_USER@$HPC_PLATFORM "cd $CRONDIR/cronjobs; ./casda_download_and_spectral.sh &> ~/spectral.log;"
+    echo "Triggering $CRONDIR/casda_download_and_spectral.sh"
+    ssh $HPC_USER@$HPC_PLATFORM "cd $CRONDIR; ./casda_download_and_spectral.sh &> ~/spectral.log;"
     scp $HPC_USER@$HPC_PLATFORM:~/spectral.log $CRONDIR
 fi

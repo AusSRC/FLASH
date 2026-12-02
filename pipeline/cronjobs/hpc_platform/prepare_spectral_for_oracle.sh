@@ -37,6 +37,7 @@ for SBID in "${SBIDARRAY[@]}"; do
     echo "Making ${WORKDIR} in staging area"
     mkdir -p $WORKDIR/SourceSpectra
     mkdir -p $WORKDIR/spectra_plots
+    mkdir -p $WORKDIR/spectra_ascii
     mkdir -p $WORKDIR/catalogues
     mkdir -p $WORKDIR/logs
 
@@ -52,15 +53,10 @@ for SBID in "${SBIDARRAY[@]}"; do
     cp $DATA/catalogues/*$SBID*.xml $WORKDIR/catalogues/
 
     echo "Copying tarballs to staging area"
-    cp $DATA/$SBID/*ascii_tarball.tar.gz $WORKDIR/
     cp $DATA/$SBID/*Spectra-image*.tar $WORKDIR/
-    cp $DATA/$SBID/*sources_tarball.tar.gz $WORKDIR/SourceSpectra/
-    cp $DATA/$SBID/*plots_tarball.tar.gz $WORKDIR/spectra_plots/
-
-    # Untar the tars that are expected to be folders for uploader
-    echo "Untarring sources_tarball and plots_tarball "
-    tar -zxf "$WORKDIR/SourceSpectra/"*sources_tarball.tar.gz -C "$WORKDIR/SourceSpectra"
-    tar -zxf "$WORKDIR/spectra_plots/"*plots_tarball.tar.gz -C "$WORKDIR/spectra_plots"
+    cp $DATA/$SBID/SourceSpectra $WORKDIR/SourceSpectra
+    cp $DATA/$SBID/spectra_ascii $WORKDIR/spectra_ascii
+    cp $DATA/$SBID/spectra_plots $WORKDIR/spectra_plots
 
     # Construct the meta data file that will be used by data uploader on VM
     # to populate args.
