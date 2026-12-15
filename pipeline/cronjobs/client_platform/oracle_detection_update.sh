@@ -126,7 +126,6 @@ if [ "$CHECKDB" = true ]; then
     
 fi
 
-cd $CRONDIR
 rm $DETECTLOG
 printf "For $MODE detection:\nSBIDS that need detection analysis\n[" > $DETECTLOG
 for SBID1 in ${SBIDARRAY[@]}; do
