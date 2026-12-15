@@ -89,7 +89,7 @@ fi
 # Query FLASHDB for new sbids
 if [ "$CHECKDB" = true ]; then
     echo "Querying FLASHDB for $MODE detection status"
-    python3 $FLASHDB/db_utils.py -m SBIDSTODETECT -sm $MODE -ht $HOST -pt $PORT -pw $FLASHPASS > $DETECTLOG
+    python3 $FLASHDB/db_utils.py -m SBIDSTODETECT -sm $MODE -ht $DBHOST -pt $DBPORT -pw $DBPASS > $DETECTLOG
     output=$( tail -n 1 $DETECTLOG)
 
     sbids=${output:1: -1}
@@ -144,7 +144,7 @@ echo -e "\nprocessing\n ${SBIDARRAY[@]}"
 # Get the data for the sbids from the FLASHDB 
 cd $TMPDIR
 for SBID1 in ${SBIDARRAY[@]}; do
-    python3 $FLASHDB/db_utils.py -m CHECK_SBIDS -s $SBID1 -sm INVERT -ht $HOST -pt $PORT -pw $FLASHPASS > $STATUSLOG
+    python3 $FLASHDB/db_utils.py -m CHECK_SBIDS -s $SBID1 -sm INVERT -ht $DB_HOST -pt $DB_PORT -pw $DB_PASSWORD > $STATUSLOG
     output=$( head -n 3 $STATUSLOG)
     flags=( ${output[@]} )
     stdF=${flags[0]}
@@ -160,7 +160,7 @@ for SBID1 in ${SBIDARRAY[@]}; do
     mkdir "$SBID1"
     echo "Downloading $SBID1 spectral ascii files from database"
     cd $SBID1
-    python3 $FLASHDB/db_download.py -m ASCII -s $SBID1 -ht $HOST -pt $PORT -d $TMPDIR/$SBID1 -pw $FLASHPASS
+    python3 $FLASHDB/db_download.py -m ASCII -s $SBID1 -ht $DB_HOST -pt $DB_PORT -d $TMPDIR/$SBID1 -pw $DB_PASSWORD
 if [ "$MODE" != "TEST" ]; then
         echo "Sending $SBID1 ASCII tarball to $HPC_PLATFORM"
         
